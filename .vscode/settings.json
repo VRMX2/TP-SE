@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "*.dbclient-js": "javascript",
+        "*.page-template": "vue",
+        "*.layout-template": "vue",
+        "*.vue": "vue",
+        "DD.C": "cpp",
+        "TP1.QUESTION6.C": "cpp"
+    }
+}
