@@ -1,22 +1,22 @@
-/* assassin.c */
 #include <stdio.h>
 #include <stdlib.h>
-#include <signal.h>
 #include <unistd.h>
+#include <signal.h>
+#include <sys/wait.h>
 
-int main(void) {
+int main(void){
     pid_t pid;
-    printf("Entrez le pid à tuer (SIGINT) : ");
-    if (scanf("%d", &pid) != 1) {
-        fprintf(stderr, "Lecture du PID échouée\n");
+    printf("Enter a process ID to terminate: ");
+    if(scanf("%d", &pid) != 1){
+        fprintf(stderr, "Invalid input.\n");
         return 1;
     }
 
-    if (kill(pid, SIGINT) == -1) {
-        perror("kill");
+    if(kill(pid, SIGKILL) == -1){
+        perror("Failed to terminate process");
         return 1;
     }
-
-    printf("SIGINT envoyé à %d\n", pid);
+    printf("Process %d has been terminated.\n", pid);
+    
     return 0;
 }
